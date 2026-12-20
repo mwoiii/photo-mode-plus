@@ -58,6 +58,8 @@ namespace PhotoModePlus {
 
         private CursorOpener cursorOpener;
 
+        private bool fixedTimeEnabled;
+        
         private bool _cursorActive;
 
         private float defaultFov;
@@ -221,7 +223,7 @@ namespace PhotoModePlus {
         }
 
         private void Update() {
-            if (isSteppingTime) {
+            if (isSteppingTime || fixedTimeEnabled) {
                 Time.timeScale = 1f;
             } else {
                 Time.timeScale = 0f;
@@ -259,6 +261,11 @@ namespace PhotoModePlus {
 
             if (Input.GetKey(Options.decreaseSpeedKey.Value.MainKey)) {
                 cameraSpeed = Mathf.Clamp(cameraSpeed - speedIncrement * Time.unscaledDeltaTime * speedChangeSpeed, minSpeed, maxSpeed);
+            }
+
+            if (Input.GetKeyDown(Options.enableFixedTime.Value.MainKey))
+            {
+                fixedTimeEnabled = !fixedTimeEnabled;
             }
 
             if (Input.GetKeyDown(Options.stepTime.Value.MainKey)) {
