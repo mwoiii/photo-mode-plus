@@ -30,6 +30,8 @@ namespace PhotoModePlus {
         public static ConfigEntry<KeyboardShortcut> adjustFOVKey;
         public static ConfigEntry<KeyboardShortcut> defaultFOVKey;
 
+        public static ConfigEntry<KeyboardShortcut> enableFixedTime;
+
         public static ConfigEntry<float> defaultSpeed;
         public static ConfigEntry<float> fastMult;
         public static ConfigEntry<float> slowMult;
@@ -54,6 +56,8 @@ namespace PhotoModePlus {
             defaultSpeed = PhotoModePlus.config.Bind("Movement", "Default Camera Speed", 10f, "The speed at which the camera will move upon entering Photo Mode, without holding any keybinds.");
             fastMult = PhotoModePlus.config.Bind("Movement", "Fast Mult", 5f, "The value which the default camera speed is multiplied by when holding down the Fast Camera keybind.");
             slowMult = PhotoModePlus.config.Bind("Movement", "Slow Mult", 0.3f, "The value which the default camera speed is multiplied by when holding down the Slow Camera keybind.");
+
+            enableFixedTime = PhotoModePlus.config.Bind("Keybinds", "Enable Fixed Time", new KeyboardShortcut(KeyCode.T), "Enables Fixed Time to go normally instead of being frozen.");
 
             disableIndicators = PhotoModePlus.config.Bind("Visuals", "Disable Ping Indicators", true, "Hide pings while Photo Mode is active.");
 
